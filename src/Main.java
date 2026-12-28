@@ -52,7 +52,23 @@ public class Main {
         System.out.println("The same appointment after the change:");
         appointments[0].displayInfo();
 
+        showInvalidData();
+
         runMenu(patients, doctors, departments, appointments, people);
+    }
+
+    private static void showInvalidData() {
+        System.out.println("\nInvalid constructor values are replaced with defaults:");
+        Patient patient = new Patient(" ", 121, "", -100);
+        Doctor doctor = new Doctor(null, -1, " ", -5);
+        System.out.println(patient);
+        System.out.println(doctor);
+
+        System.out.println("Invalid setter values are rejected:");
+        System.out.println("setName(\"\"): " + doctor.setName(""));
+        System.out.println("setAge(121): " + doctor.setAge(121));
+        System.out.println("setSalary(-5): " + doctor.setSalary(-5));
+        System.out.println(doctor);
     }
 
     private static void runMenu(Patient[] patients, Doctor[] doctors, Department[] departments,
